@@ -1,6 +1,6 @@
 # Development Notes
 
-(??)## Android Dependency Upgrade (apps/lynxjs-app/android)
+## Android Dependency Upgrade (apps/lynxjs-app/android)
 
 ### Key blocker
 
