@@ -1,12 +1,13 @@
 import { type ReactElement } from '@lynx-js/react';
 import classNames from 'classnames';
 import { Hamburger } from '@/components/Hamburger/LX_Hamburger';
-import { ThemeToggle } from '@/components/ThemeToggle/LX_ThemeToggle';
 import { usePerformanceMonitor } from '@/hooks/LX_usePerformanceMonitor.js';
+import { usePerformanceStore } from '@/hooks/LX_usePerformanceStore.js';
 import styles from './header.module.scss';
 
 export function Header(): ReactElement {
   const { metrics } = usePerformanceMonitor();
+  const isFpsVisible = usePerformanceStore(state => state.isFpsVisible);
 
   return (
     <view className={styles['header-row']}>
@@ -16,8 +17,9 @@ export function Header(): ReactElement {
         <text className={styles['title-text']}>trends</text>
       </view>
       <view className={styles['actions-container']}>
-        <ThemeToggle />
-        <text className={classNames(styles['title-text'], styles['title-text-fps'])}>{metrics.fps} fps</text>
+        <text className={classNames(styles['title-text'], styles['title-text-fps'], { [styles['title-text-fps-hidden']]: !isFpsVisible })}>
+          {metrics.fps} fps
+        </text>
       </view>
     </view>
   );

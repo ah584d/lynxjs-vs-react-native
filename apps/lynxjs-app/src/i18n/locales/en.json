@@ -4,6 +4,7 @@
 	"action": "Action",
 	"comedy": "Comedy",
 	"drama": "Drama",
+	"rating": "Rating",
 	"year": "Year",
 	"get_movies": "Refresh list"
 }

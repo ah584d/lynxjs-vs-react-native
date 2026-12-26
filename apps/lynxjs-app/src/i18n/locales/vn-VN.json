@@ -4,6 +4,7 @@
 	"action": "Hành động",
 	"comedy": "Hài kịch",
 	"drama": "Kịch tính",
+	"rating": "Đánh giá",
 	"year": "Năm",
 	"get_movies": "Danh sách phim"
 }

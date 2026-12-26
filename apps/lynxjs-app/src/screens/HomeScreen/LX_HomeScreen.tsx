@@ -2,14 +2,14 @@ import { type ReactElement, useEffect, useState } from '@lynx-js/react';
 import { useMovieStore } from '@fennex-sand/hooks';
 import classNames from 'classnames';
 import { useShallow } from 'zustand/react/shallow';
-import { IS_ANDROID } from '@/common/LX_constants.js';
+import { IS_ANDROID, RATING_THRESHOLDS } from '@/common/LX_constants.js';
 import { FiltersSection } from '@/components/Filters/LX_FiltersSection';
 import { Header } from '@/components/Header/LX_Header';
 import { MenuCurtain } from '@/components/MenuCurtain/LX_MenuCurtain';
 import { MovieCard } from '@/components/MovieCard/LX_MovieCard.jsx';
 import { EmptySearchResult } from '@/components/atoms/EmptySearchResult/EmptySearchResult';
 import { PageView } from '@/components/index.js';
-import { useMoviesList, useScrollAnimation } from '@/hooks/LX_useMoviesList.js';
+import { useMoviesList } from '@/hooks/LX_useMoviesList.js';
 import { t } from '@/i18n/i18n.js';
 import styles from './homeScreen.module.scss';
 
@@ -19,6 +19,7 @@ export function HomeScreen(): ReactElement {
   const [forceRefresh, setForceRefresh] = useState(false);
   const [genreFilter, setGenreFilter] = useState(0);
   const [yearFilter, setYearFilter] = useState(3);
+  const [ratingFilter, setRatingFilter] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchText, setSearchText] = useState('');
 
@@ -31,7 +32,6 @@ export function HomeScreen(): ReactElement {
   );
 
   const [isOffline] = useMoviesList(currentPage, yearFilter, genreFilter, forceRefresh);
-  const [isScrolling, handleScrollAnimation] = useScrollAnimation();
 
   useEffect(() => {
     if (forceRefresh && !isLoading) {
@@ -59,9 +59,13 @@ export function HomeScreen(): ReactElement {
     setYearFilter(activeIndex);
   };
 
+  const onFilterRatingChange = (activeIndex: number) => () => setRatingFilter(activeIndex);
+
   const hasSearchText = searchText.trim().length > 0;
-  const moviesToDisplay = hasSearchText ? searchResults : moviesList;
-  const showEmptySearchState = hasSearchText && searchResults.length === 0 && !isLoading;
+  const minRating = RATING_THRESHOLDS[ratingFilter];
+  const sourceMovies = hasSearchText ? searchResults : moviesList;
+  const moviesToDisplay = minRating > 0 ? sourceMovies.filter(movie => movie.vote_average >= minRating) : sourceMovies;
+  const showEmptySearchState = (hasSearchText || minRating > 0) && moviesToDisplay.length === 0 && !isLoading;
   const isButtonDisabled = isLoading || (!filterChanged && !hasSearchText);
 
   const cacheSize = moviesList.length > 0 ? `(${moviesList.length})` : '';
@@ -81,9 +85,11 @@ export function HomeScreen(): ReactElement {
             <FiltersSection
               genreFilter={genreFilter}
               yearFilter={yearFilter}
+              ratingFilter={ratingFilter}
               searchText={searchText}
               onFilterGenreChange={onFilterGenreChange}
               onFilterYearChange={onFilterYearChange}
+              onFilterRatingChange={onFilterRatingChange}
               onSearchTextChange={setSearchText}
             />
           </view>
@@ -97,10 +103,9 @@ export function HomeScreen(): ReactElement {
               scroll-event-throttle={32}
               lower-threshold-item-count={1}
               bounces={false}
-              bindscroll={handleScrollAnimation}
               bindscrolltolower={() => !isLoading && !hasSearchText && increaseCurrentPage()}>
               {moviesToDisplay.map((movie, index) => (
-                <MovieCard movie={movie} index={index} isScrolling={isScrolling} />
+                <MovieCard movie={movie} index={index} />
               ))}
             </list>
             {showEmptySearchState && <EmptySearchResult />}

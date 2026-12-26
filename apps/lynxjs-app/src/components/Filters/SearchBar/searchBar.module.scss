@@ -3,7 +3,8 @@
   flex-direction: row;
   height: 40px;
   width: 80%;
-  background-color: var(--color-movie-card-back-ground);
+  // The published @fennex-sand/constants theme does not define --color-search-field-background yet
+  background-color: var(--color-search-field-background, var(--color-background-light));
   border-radius: 12px;
   align-items: center;
   justify-content: space-between;
@@ -15,6 +16,10 @@
   height: 100%;
   color: var(--color-text);
   margin-left: 4px;
+
+  &::placeholder {
+    color: var(--color-text-medium);
+  }
 }
 .icon {
   color: var(--color-green);

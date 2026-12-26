@@ -7,7 +7,10 @@ import styles from './performanceMetrics.module.scss';
 
 export function Performance(): ReactElement {
   const { metrics } = usePerformanceMonitor();
-  const { isHeavyComputationActive, toggleHeavyComputation } = usePerformanceStore();
+  const isHeavyComputationActive = usePerformanceStore(state => state.isHeavyComputationActive);
+  const toggleHeavyComputation = usePerformanceStore(state => state.toggleHeavyComputation);
+  const isFpsVisible = usePerformanceStore(state => state.isFpsVisible);
+  const toggleFpsVisible = usePerformanceStore(state => state.toggleFpsVisible);
 
   const formatMemory = (mb: number) => `${mb.toFixed(1)} MB`;
   const formatTime = (ms: number) => `${ms.toFixed(2)} ms`;
@@ -19,6 +22,11 @@ export function Performance(): ReactElement {
           {isHeavyComputationActive ? '🔥 Heavy Computation ON' : '💤 Heavy Computation OFF'}
         </text>
         <text className={styles['toggle-description']}>{isHeavyComputationActive ? 'Tap to stop UI slowdown' : 'Tap to start 1M element loop'}</text>
+      </view>
+
+      <view className={classNames(styles['toggle-button'], { [styles['toggle-button-selected']]: isFpsVisible })} bindtap={toggleFpsVisible}>
+        <text className={styles['toggle-button-text']}>{isFpsVisible ? '📊 FPS Counter ON' : '🚫 FPS Counter OFF'}</text>
+        <text className={styles['toggle-description']}>{isFpsVisible ? 'Tap to hide the header FPS counter' : 'Tap to show the header FPS counter'}</text>
       </view>
 
       <view className={styles['metrics-grid']}>
@@ -36,25 +44,11 @@ export function Performance(): ReactElement {
           <text className={styles['metric-description']}>Estimated RAM usage</text>
         </view>
 
-        {/* FPS */}
-        <view className={styles['metric-card']}>
-          <text className={styles['metric-title']}>📊 Frame Rate</text>
-          <text className={styles['metric-value']}>{metrics.fps} FPS</text>
-          <text className={styles['metric-description']}>Current animation frames</text>
-        </view>
-
         {/* Render Time */}
         <view className={styles['metric-card']}>
           <text className={styles['metric-title']}>🎨 Render Time</text>
           <text className={styles['metric-value']}>{formatTime(metrics.renderTime)}</text>
           <text className={styles['metric-description']}>Last component render</text>
-        </view>
-
-        {/* Bundle Size */}
-        <view className={styles['metric-card']}>
-          <text className={styles['metric-title']}>📦 Bundle Size</text>
-          <text className={styles['metric-value']}>{metrics.bundleSize}</text>
-          <text className={styles['metric-description']}>App bundle size</text>
         </view>
 
         {/* Platform Info */}
