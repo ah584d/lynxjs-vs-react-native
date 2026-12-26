@@ -5,7 +5,8 @@ Comparing a new mobile framework with a stable mobile framework - all about js
 ## Debug Lynxjs
 
 - checkout https://github.com/lynx-family/lynx-devtool
-- for RN run app in iPhone 16 Pro and for LX run iPhone 16 plus
+- iphone 18 pro - rn
+- iphone 17 pro - lx
 
 # Utils
 
@@ -29,16 +30,20 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
 # Lynx:
 
-pnpm run build:android
-adb devices
+- open dev tools in folder lynx-devtool run `pnpm run dev`
+- pnpm run dev [for IPhone simulator]
+- pnpm run build:android
+  adb devices
 
 unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release-unsigned.apk
 signed. : adb -s R7ARC1EZJBP install ./android/app/debug/app-debug.apk
 signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
-## Open android from terminal in order to make node available [for react native android compilation]
+# Debug lynx in android simulator
 
-- open -a /Applications/Android\ Studio.app
+1. Open android from terminal `open -a /Applications/Android\ Studio.app`
+2. adb reverse tcp:8081 tcp:8081
+3. pnpm run dev
 
 ## Tutorial to build android application with lynxjs
 
@@ -66,7 +71,7 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 - cd ./libs/constants
 - publish with increment version if necessary: `npm run publish-increment`
 
-## To do / backlog
+## Backlog
 
 - OK - zustand
 - OK - add animation in lynx
