@@ -9,7 +9,7 @@ import { MenuCurtain } from '@/components/MenuCurtain/LX_MenuCurtain';
 import { MovieCard } from '@/components/MovieCard/LX_MovieCard.jsx';
 import { EmptySearchResult } from '@/components/atoms/EmptySearchResult/EmptySearchResult';
 import { PageView } from '@/components/index.js';
-import { useMoviesList, useScrollAnimation } from '@/hooks/LX_useMoviesList.js';
+import { useMoviesList } from '@/hooks/LX_useMoviesList.js';
 import { t } from '@/i18n/i18n.js';
 import styles from './homeScreen.module.scss';
 
@@ -31,7 +31,6 @@ export function HomeScreen(): ReactElement {
   );
 
   const [isOffline] = useMoviesList(currentPage, yearFilter, genreFilter, forceRefresh);
-  const [isScrolling, handleScrollAnimation] = useScrollAnimation();
 
   useEffect(() => {
     if (forceRefresh && !isLoading) {
@@ -97,10 +96,9 @@ export function HomeScreen(): ReactElement {
               scroll-event-throttle={32}
               lower-threshold-item-count={1}
               bounces={false}
-              bindscroll={handleScrollAnimation}
               bindscrolltolower={() => !isLoading && !hasSearchText && increaseCurrentPage()}>
               {moviesToDisplay.map((movie, index) => (
-                <MovieCard movie={movie} index={index} isScrolling={isScrolling} />
+                <MovieCard movie={movie} index={index} />
               ))}
             </list>
             {showEmptySearchState && <EmptySearchResult />}
