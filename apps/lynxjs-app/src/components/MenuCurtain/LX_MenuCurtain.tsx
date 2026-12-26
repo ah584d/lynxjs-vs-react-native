@@ -1,6 +1,7 @@
 import { type ReactElement } from '@lynx-js/react';
 import { useMovieStore } from '@fennex-sand/hooks';
 import classNames from 'classnames';
+import appInfo from '@/common/version.json';
 import { Hamburger } from '../Hamburger/LX_Hamburger';
 import { Performance } from '../PerformanceMetrics/LX_PerformanceMetrics';
 import { ThemeToggle } from '../ThemeToggle/LX_ThemeToggle';
@@ -20,6 +21,7 @@ export function MenuCurtain(): ReactElement {
         <ThemeToggle />
       </view>
       <Performance />
+      <text className={styles.version}>v{appInfo.version}</text>
     </view>
   );
 }

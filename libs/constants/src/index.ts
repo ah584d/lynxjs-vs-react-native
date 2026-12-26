@@ -26,6 +26,10 @@ export const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 export const YEARS_FILTER = Array.from({ length: 4 }, (_, i) => (new Date().getUTCFullYear() - i).toString()).reverse();
 export const GENRES_FILTER = ['All', 'Action', 'Comedy', 'Drama'];
 
+// Minimum TMDB vote_average for each rating filter option (index 0 = no filter)
+export const RATING_THRESHOLDS = [0, 6, 7, 8] as const;
+export const RATING_LABELS = ['All', '6+', '7+', '8+'] as const;
+
 export const ALL = 'all';
 
 // Export colors
