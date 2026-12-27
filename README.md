@@ -84,11 +84,11 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 - OK - remove title lynx js
 - OK - android change icon
 - move rn to apps back since we don't use anymore mono repo
-- ===> dark mode
+- OK - dark mode
 - lynx js swipe down to refresh
 - lynx js main thread to improve performance
 
-- lx search
+- OK - lx search
 - OK - lx curtain animation
 - OK - update to expo SDK 55
 - add instructions for android simulator network connection
