@@ -42,6 +42,32 @@
   color: var(--color-text);
   margin-bottom: 8px;
 }
+
+.item-movie-card-metadata {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 8px;
+}
+
+.item-movie-card-metadata-year,
+.item-movie-card-metadata-genres,
+.item-movie-card-metadata-separator {
+  color: var(--color-text-medium);
+  font-size: 14px;
+}
+
+.item-movie-card-metadata-genres {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.item-movie-card-metadata-separator {
+  margin: 0 6px;
+}
+
 .item-movie-number {
   font-size: 1rem;
   color: var(--color-text);
@@ -50,8 +76,7 @@
 
 .item-movie-card-rating {
   color: var(--color-blue);
-  font-size: 16px;
-  margin-bottom: 16px;
+  font-size: 14px;
 }
 
 .item-movie-card-rating-star {
@@ -63,11 +88,8 @@
   color: var(--color-text-medium);
   font-size: 16px;
   line-height: 24px;
-}
-
-.item-movie-card-text {
-  font-size: 16px;
-  line-height: 24px;
+  max-height: 48px;
+  overflow: hidden;
 }
 
 .poster-container {

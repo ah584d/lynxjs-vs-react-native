@@ -52,16 +52,15 @@ function MovieCardComponent(props: MovieCardProps): ReactElement {
           </view>
           <view className={appStyles['movie-info']}>
             <text className={styles['item-movie-card-title']}>{movie.title}</text>
-            <text>
+            <view className={styles['item-movie-card-metadata']}>
+              <text className={styles['item-movie-card-metadata-year']}>{movie.release_date?.slice(0, 4) || '—'}</text>
+              <text className={styles['item-movie-card-metadata-separator']}>·</text>
+              <text className={styles['item-movie-card-metadata-genres']}>{getGenreNames(movie.genre_ids)}</text>
+              <text className={styles['item-movie-card-metadata-separator']}>·</text>
               <text className={styles['item-movie-card-rating-star']}>★ </text>
-              <text className={styles['item-movie-card-rating']}>
-                {movie.vote_average.toFixed(1)}
-                /10
-              </text>
-            </text>
+              <text className={styles['item-movie-card-rating']}>{movie.vote_average.toFixed(1)}</text>
+            </view>
             <text className={styles['item-movie-card-overview']}>{movie.overview}</text>
-            <text className={styles['item-movie-card-text']}>Release Date: {movie.release_date}</text>
-            <text className={styles['item-movie-card-text']}>Genres: {getGenreNames(movie.genre_ids)}</text>
           </view>
         </view>
       </view>

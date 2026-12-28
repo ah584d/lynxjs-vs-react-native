@@ -71,7 +71,7 @@ export function HomeScreen(): ReactElement {
   const showEmptySearchState = (hasSearchText || minRating > 0) && moviesToDisplay.length === 0 && !isLoading;
   const isButtonDisabled = isLoading || (!filterChanged && !hasSearchText);
 
-  const cacheSize = moviesList.length > 0 ? `(${moviesList.length})` : '';
+  const cacheSize = !filterChanged && moviesList.length > 0 ? ` (${moviesList.length})` : '';
 
   return (
     <PageView>
@@ -120,7 +120,7 @@ export function HomeScreen(): ReactElement {
             className={classNames(styles['recommend-button'], { [styles['recommend-button-disabled']]: isButtonDisabled })}
             bindtap={fetchCleanList}>
             <text className={classNames(styles['button-text'], { [styles['button-text-disabled']]: isButtonDisabled })}>
-              {isLoading ? 'Loading...' : t('get_movies') + ` ${cacheSize}`}
+              {isLoading ? 'Loading...' : filterChanged ? t('apply_filters') : t('get_movies') + cacheSize}
             </text>
           </view>
         </view>
