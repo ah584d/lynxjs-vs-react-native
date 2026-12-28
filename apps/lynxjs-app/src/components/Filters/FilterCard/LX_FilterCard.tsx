@@ -6,21 +6,24 @@ interface FilterCardProps {
   title: string;
   summary: string;
   expanded: boolean;
+  isParent?: boolean;
   onToggle: () => void;
   children: ReactNode;
 }
 
-export const FilterCard = ({ title, summary, expanded, onToggle, children }: FilterCardProps): ReactElement => {
+export const FilterCard = ({ title, summary, expanded, isParent = false, onToggle, children }: FilterCardProps): ReactElement => {
   return (
-    <view className={classNames(styles['card'], { [styles['card-expanded']]: expanded })}>
+    <view className={classNames(styles['card'], { [styles['card-expanded']]: expanded, [styles['card-parent']]: isParent })}>
       <view className={styles['header']} bindtap={onToggle}>
         <text className={styles['title']}>{title}</text>
         <view className={styles['header-right']}>
           <text className={styles['summary']}>{summary}</text>
-          <text className={styles['chevron']}>{expanded ? '▴' : '▾'}</text>
+          <view className={classNames(styles['chevron'], { [styles['chevron-expanded']]: expanded })} />
         </view>
       </view>
-      {expanded && <view className={styles['body']}>{children}</view>}
+      <view className={classNames(styles['body'], { [styles['body-expanded']]: expanded, [styles['body-parent-expanded']]: expanded && isParent })}>
+        <view className={styles['body-content']}>{children}</view>
+      </view>
     </view>
   );
 };

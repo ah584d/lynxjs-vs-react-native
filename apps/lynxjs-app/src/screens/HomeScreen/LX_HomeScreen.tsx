@@ -3,6 +3,7 @@ import { useMovieStore } from '@fennex-sand/hooks';
 import classNames from 'classnames';
 import { useShallow } from 'zustand/react/shallow';
 import { IS_ANDROID, RATING_THRESHOLDS } from '@/common/LX_constants.js';
+import { type SortMode, sortMovies } from '@/common/LX_sort';
 import { FiltersSection } from '@/components/Filters/LX_FiltersSection';
 import { Header } from '@/components/Header/LX_Header';
 import { MenuCurtain } from '@/components/MenuCurtain/LX_MenuCurtain';
@@ -20,6 +21,7 @@ export function HomeScreen(): ReactElement {
   const [genreFilter, setGenreFilter] = useState(0);
   const [yearFilter, setYearFilter] = useState(3);
   const [ratingFilter, setRatingFilter] = useState(0);
+  const [sortMode, setSortMode] = useState<SortMode>('popularity');
   const [currentPage, setCurrentPage] = useState(1);
   const [searchText, setSearchText] = useState('');
 
@@ -64,7 +66,8 @@ export function HomeScreen(): ReactElement {
   const hasSearchText = searchText.trim().length > 0;
   const minRating = RATING_THRESHOLDS[ratingFilter];
   const sourceMovies = hasSearchText ? searchResults : moviesList;
-  const moviesToDisplay = minRating > 0 ? sourceMovies.filter(movie => movie.vote_average >= minRating) : sourceMovies;
+  const ratedMovies = minRating > 0 ? sourceMovies.filter(movie => movie.vote_average >= minRating) : sourceMovies;
+  const moviesToDisplay = sortMovies(ratedMovies, sortMode);
   const showEmptySearchState = (hasSearchText || minRating > 0) && moviesToDisplay.length === 0 && !isLoading;
   const isButtonDisabled = isLoading || (!filterChanged && !hasSearchText);
 
@@ -86,6 +89,8 @@ export function HomeScreen(): ReactElement {
               genreFilter={genreFilter}
               yearFilter={yearFilter}
               ratingFilter={ratingFilter}
+              sortMode={sortMode}
+              onSortChange={setSortMode}
               searchText={searchText}
               onFilterGenreChange={onFilterGenreChange}
               onFilterYearChange={onFilterYearChange}

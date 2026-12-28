@@ -8,6 +8,11 @@
   &-expanded {
     border-color: var(--color-green);
   }
+
+  &-parent {
+    background-color: var(--color-light-green);
+    border-color: var(--color-green);
+  }
 }
 
 .header {
@@ -38,10 +43,39 @@
 }
 
 .chevron {
-  font-size: 14px;
-  color: var(--color-text-medium);
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 3px 0;
+  border-right: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+  transform: rotate(45deg);
+  transition: transform 300ms ease;
+
+  &-expanded {
+    margin-bottom: 0;
+    transform: rotate(225deg);
+  }
 }
 
+// Collapsed by default: max-height is animated because height cannot transition to "auto"
 .body {
-  padding-bottom: 10px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 300ms ease,
+    opacity 300ms ease;
+
+  &-expanded {
+    max-height: 160px;
+    opacity: 1;
+  }
+
+  &-parent-expanded {
+    max-height: 400px;
+  }
+
+  &-content {
+    padding-bottom: 10px;
+  }
 }

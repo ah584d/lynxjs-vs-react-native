@@ -71,6 +71,12 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 - cd ./libs/constants
 - publish with increment version if necessary: `npm run publish-increment`
 
+### use an unpublished lib locally
+
+- `cd libs/constants && npm run build`
+- `cd apps/lynxjs-app && pnpm link ../../libs/constants`
+- `pnpm install` removes the link (re-run it, or use it to go back to the published version)
+
 ## Backlog
 
 - OK - zustand
