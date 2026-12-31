@@ -35,6 +35,10 @@
   border-color: var(--color-error);
 }
 
+.toggle-button-selected {
+  border-color: var(--color-green);
+}
+
 .toggle-button-text {
   text-align: center;
   font-size: 1.125rem;
@@ -56,9 +60,9 @@
 
 .metrics-grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
 }
 
 .metric-card {
@@ -68,7 +72,7 @@
   margin-bottom: 8px;
   border: 1px solid var(--color-gray-border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  min-width: 50%;
+  width: 100%;
 }
 
 .metric-title {

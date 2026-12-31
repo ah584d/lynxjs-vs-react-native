@@ -1,9 +1,13 @@
 {
-	"genre": "Thể loại",
-	"all": "Tất cả",
-	"action": "Hành động",
-	"comedy": "Hài kịch",
-	"drama": "Kịch tính",
-	"year": "Năm",
-	"get_movies": "Danh sách phim"
+  "genre": "Thể loại",
+  "all": "Tất cả",
+  "action": "Hành động",
+  "comedy": "Hài kịch",
+  "drama": "Kịch tính",
+  "filters": "Bộ lọc",
+  "rating": "Đánh giá",
+  "year": "Năm",
+  "get_movies": "Danh sách phim",
+  "apply_filters": "Áp dụng bộ lọc",
+  "search_movies": "Tìm phim"
 }

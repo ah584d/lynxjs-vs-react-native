@@ -15,12 +15,17 @@
 .title-text {
   font-size: 1.6rem;
   font-weight: bold;
+  color: var(--color-text);
   &-purple {
     color: var(--color-purple);
   }
   &-fps {
     font-size: 1.25rem;
     color: var(--color-text);
+  }
+  // Hidden via opacity (not unmounted) so the header layout, and the curtain grid below it, is not recomputed
+  &-fps-hidden {
+    opacity: 0;
   }
 }
 

@@ -1,9 +1,13 @@
 {
-	"genre": "Genre",
-	"all": "All",
-	"action": "Action",
-	"comedy": "Comedy",
-	"drama": "Drama",
-	"year": "Year",
-	"get_movies": "Refresh list"
+  "genre": "Genre",
+  "all": "All",
+  "action": "Action",
+  "comedy": "Comedy",
+  "drama": "Drama",
+  "filters": "Filters",
+  "rating": "Rating",
+  "year": "Year",
+  "get_movies": "Refresh list",
+  "apply_filters": "Apply filters",
+  "search_movies": "Search movies"
 }

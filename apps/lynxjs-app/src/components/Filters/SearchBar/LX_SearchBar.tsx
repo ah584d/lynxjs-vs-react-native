@@ -1,4 +1,5 @@
 import { ReactElement, useEffect, useRef } from 'react';
+import { t } from '@/i18n/i18n.js';
 import { CloseButton } from '../../atoms/CloseButton/LX_CloseButton';
 import styles from './searchBar.module.scss';
 
@@ -38,7 +39,7 @@ export const SearchBar = ({ value, onChangeText }: SearchBarProps): ReactElement
   return (
     <view className={styles.container}>
       <text>🔍</text>
-      <input id={inputId} className={styles.inputSearch} bindinput={e => onChangeText(e.detail.value)} placeholder='search' />
+      <input id={inputId} className={styles.inputSearch} bindinput={e => onChangeText(e.detail.value)} placeholder={t('search_movies')} />
       {value?.length > 0 && <CloseButton onPress={() => onChangeText('')} />}
     </view>
   );

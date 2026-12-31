@@ -18,11 +18,13 @@ const COMPUTATION_CONFIG = {
 
 interface PerformanceStore {
   isHeavyComputationActive: boolean;
+  isFpsVisible: boolean;
   intervalId: ReturnType<typeof setInterval> | null;
 }
 
 interface PerformanceActions {
   toggleHeavyComputation: () => void;
+  toggleFpsVisible: () => void;
   setHeavyComputationActive: (active: boolean) => void;
 }
 
@@ -50,7 +52,10 @@ const runHeavyComputation = () => {
 
 export const usePerformanceStore = create<PerformanceStore & PerformanceActions>((set, get) => ({
   isHeavyComputationActive: false,
+  isFpsVisible: false,
   intervalId: null,
+
+  toggleFpsVisible: () => set(state => ({ isFpsVisible: !state.isFpsVisible })),
 
   toggleHeavyComputation: () => {
     const { isHeavyComputationActive, intervalId } = get();

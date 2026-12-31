@@ -1,0 +1,6 @@
+allowBuilds:
+  core-js: true
+minimumReleaseAgeExclude:
+  - '@fennex-sand/constants@1.0.23'
+overrides:
+  '@fennex-sand/constants': link:../../libs/constants

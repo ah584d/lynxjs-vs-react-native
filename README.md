@@ -5,7 +5,8 @@ Comparing a new mobile framework with a stable mobile framework - all about js
 ## Debug Lynxjs
 
 - checkout https://github.com/lynx-family/lynx-devtool
-- for RN run app in iPhone 16 Pro and for LX run iPhone 16 plus
+- iphone 18 pro - rn
+- iphone 17 pro - lx
 
 # Utils
 
@@ -21,24 +22,28 @@ adb reverse tcp:8081 tcp:8081
 ✅ build release APK (non signed): `npm run android:build_release_apk`
 ✅ install apk on device:
 disable in android phone security option "automatic blocking" / חסימה אוטומטית
-adb devices
-
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/debug/app-debug.apk
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
+- adb devices
+ * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/debug/app-debug.apk
+ * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release.apk
+ * signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
 # Lynx:
 
-pnpm run build:android
-adb devices
+- open dev tools in folder lynx-devtool run `pnpm run dev`
+- pnpm run dev [for IPhone simulator]
+- pnpm run build:android
+- build apk: from android studio "Generate APK"
+- adb devices
+  * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release-unsigned.apk
+  * signed. : adb -s R7ARC1EZJBP install ./android/app/debug/app-debug.apk
+  * signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release-unsigned.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/debug/app-debug.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
-## Open android from terminal in order to make node available [for react native android compilation]
-
-- open -a /Applications/Android\ Studio.app
+# Debug lynx in android simulator
+1. build the js bundle first: `npm run build:android`
+2. Open android from terminal `open -a /Applications/Android\ Studio.app`
+3. adb reverse tcp:8081 tcp:8081
+4. pnpm run dev
 
 ## Tutorial to build android application with lynxjs
 
@@ -66,7 +71,13 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 - cd ./libs/constants
 - publish with increment version if necessary: `npm run publish-increment`
 
-## To do / backlog
+### use an unpublished lib locally
+
+- `cd libs/constants && npm run build`
+- `cd apps/lynxjs-app && pnpm link ../../libs/constants`
+- `pnpm install` removes the link (re-run it, or use it to go back to the published version)
+
+## Backlog
 
 - OK - zustand
 - OK - add animation in lynx
@@ -79,11 +90,11 @@ signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 - OK - remove title lynx js
 - OK - android change icon
 - move rn to apps back since we don't use anymore mono repo
-- ===> dark mode
+- OK - dark mode
 - lynx js swipe down to refresh
 - lynx js main thread to improve performance
 
-- lx search
+- OK - lx search
 - OK - lx curtain animation
 - OK - update to expo SDK 55
 - add instructions for android simulator network connection
