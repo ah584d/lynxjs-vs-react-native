@@ -21,7 +21,7 @@ export function HomeScreen(): ReactElement {
   const [genreFilter, setGenreFilter] = useState(0);
   const [yearFilter, setYearFilter] = useState(3);
   const [ratingFilter, setRatingFilter] = useState(0);
-  const [sortMode, setSortMode] = useState<SortMode>('popularity');
+  const [sortMode, setSortMode] = useState<SortMode>('rating');
   const [currentPage, setCurrentPage] = useState(1);
   const [searchText, setSearchText] = useState('');
 

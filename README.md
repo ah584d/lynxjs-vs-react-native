@@ -22,28 +22,28 @@ adb reverse tcp:8081 tcp:8081
 ✅ build release APK (non signed): `npm run android:build_release_apk`
 ✅ install apk on device:
 disable in android phone security option "automatic blocking" / חסימה אוטומטית
-adb devices
-
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/debug/app-debug.apk
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
+- adb devices
+ * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/debug/app-debug.apk
+ * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release.apk
+ * signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
 # Lynx:
 
 - open dev tools in folder lynx-devtool run `pnpm run dev`
 - pnpm run dev [for IPhone simulator]
 - pnpm run build:android
-  adb devices
+- build apk: from android studio "Generate APK"
+- adb devices
+  * unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release-unsigned.apk
+  * signed. : adb -s R7ARC1EZJBP install ./android/app/debug/app-debug.apk
+  * signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
-unsigned: adb -s R7ARC1EZJBP install ./android/app/build/outputs/apk/release/app-release-unsigned.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/debug/app-debug.apk
-signed. : adb -s R7ARC1EZJBP install ./android/app/release/app-release.apk
 
 # Debug lynx in android simulator
-
-1. Open android from terminal `open -a /Applications/Android\ Studio.app`
-2. adb reverse tcp:8081 tcp:8081
-3. pnpm run dev
+1. build the js bundle first: `npm run build:android`
+2. Open android from terminal `open -a /Applications/Android\ Studio.app`
+3. adb reverse tcp:8081 tcp:8081
+4. pnpm run dev
 
 ## Tutorial to build android application with lynxjs
 

@@ -11,7 +11,7 @@ export const SortButton = ({ sortMode, onSortChange }: SortButtonProps): ReactEl
   const isDate = sortMode === 'date';
 
   return (
-    <view className={styles['sort-button']} bindtap={() => onSortChange(isDate ? 'popularity' : 'date')}>
+    <view className={styles['sort-button']} bindtap={() => onSortChange(isDate ? 'rating' : 'date')}>
       <text className={styles['sort-icon']}>{isDate ? '📅' : '🔥'}</text>
     </view>
   );

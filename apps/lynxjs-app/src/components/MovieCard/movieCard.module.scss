@@ -59,7 +59,7 @@
 }
 
 .item-movie-card-metadata-genres {
-  flex: 1;
+  flex-shrink: 1;
   white-space: nowrap;
   overflow: hidden;
 }
