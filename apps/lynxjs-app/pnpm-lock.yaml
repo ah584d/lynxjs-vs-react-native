@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@fennex-sand/constants':
-        specifier: link:../../libs/constants
-        version: link:../../libs/constants
+        specifier: ^1.0.23
+        version: 1.0.23
       '@fennex-sand/hooks':
         specifier: ^1.0.18
         version: 1.0.18(zustand@5.0.15(@types/react@18.3.31)(react@19.3.0))
@@ -140,6 +140,9 @@ packages:
 
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
+
+  '@fennex-sand/constants@1.0.23':
+    resolution: {integrity: sha512-wh35ypcsr2aS3KxxZclGDvMGQHp5cbi/5I7NWy2Cn7kzQc+DEQY8rqklP2Kfts52LbTyT5jT7gX8PadhKRz6yA==}
 
   '@fennex-sand/hooks@1.0.18':
     resolution: {integrity: sha512-PPqhcfmUfbRr5sVLMPubuACH+X3Kvrm7uDs0mhIqmDu2z/L58ciQdQUOlyNy2mL98cG0o/BiUj/I94/naOdoVw==}
@@ -2723,6 +2726,8 @@ snapshots:
     dependencies:
       tslib: 2.8.1
     optional: true
+
+  '@fennex-sand/constants@1.0.23': {}
 
   '@fennex-sand/hooks@1.0.18(zustand@5.0.15(@types/react@18.3.31)(react@19.3.0))':
     dependencies:

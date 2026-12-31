@@ -1,6 +1,6 @@
 {
   "name": "@fennex-sand/constants",
-  "version": "1.0.21",
+  "version": "1.0.23",
   "description": "Shared constants for lynxjs projects",
   "author": "Avraham Hamu",
   "license": "MIT",
